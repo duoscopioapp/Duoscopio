@@ -1,5 +1,5 @@
 // Internet primeiro: quem abre com conexão sempre recebe a versão publicada. O cache só serve de reserva.
-const NOME='duo-843796106a';
+const NOME='duo-34476c3cd2';
 const ARQUIVOS=['./','index.html','manifest.json','icon-192.png','icon-512.png','maskable-512.png','favicon-48.png','apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(NOME).then(c=>c.addAll(ARQUIVOS.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('duo-')&&n!==NOME).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
